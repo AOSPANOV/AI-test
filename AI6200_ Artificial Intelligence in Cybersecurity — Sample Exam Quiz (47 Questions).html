@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI6200: Artificial Intelligence in Cybersecurity — Sample Exam Quiz (47 Questions)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbar and smooth transitions */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .option-btn {
+      transition: transform 140ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Top Navigation & Telemetry Bar -->
+  <header class="sticky top-0 z-20 bg-slate-950/90 backdrop-blur border-b border-slate-800/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col gap-3">
+        <!-- Title & Quick Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold text-sm shrink-0">
+              AI
+            </span>
+            <h1 class="text-sm sm:text-base font-semibold text-slate-100 leading-snug break-words">
+              AI6200: Artificial Intelligence in Cybersecurity — Sample Exam Quiz (47 Questions)
+            </h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+            <!-- Shuffle Toggle -->
+            <button
+              id="shuffleToggleBtn"
+              type="button"
+              aria-pressed="false"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition cursor-pointer"
+              title="Toggle question order shuffle"
+            >
+              <svg class="w-3.5 h-3.5 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+              </svg>
+              <span>Shuffle: <strong id="shuffleStateLabel" class="text-slate-400">Off</strong></span>
+            </button>
+
+            <!-- Only Mistakes / Missed Filter Toggle -->
+            <button
+              id="mistakesFilterBtn"
+              type="button"
+              aria-pressed="false"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition cursor-pointer"
+              title="Show only missed or wrong questions"
+            >
+              <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+              </svg>
+              <span>Only Mistakes / Missed</span>
+              <span id="mistakesCountBadge" class="ml-0.5 px-1.5 py-0.5 text-[11px] rounded-md bg-slate-800 text-slate-300">0</span>
+            </button>
+
+            <!-- Restart Button -->
+            <button
+              id="restartBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-900 hover:bg-rose-950/50 text-slate-200 hover:text-rose-200 border border-slate-700/80 hover:border-rose-700/60 transition cursor-pointer"
+              title="Restart quiz"
+            >
+              <svg class="w-3.5 h-3.5 text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Restart</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats & Progress Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div id="questionCounter" class="font-medium text-slate-300">
+            Question 1 of 47
+          </div>
+
+          <div class="flex items-center gap-3 sm:gap-4">
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800">
+              <span class="text-slate-400">Score:</span>
+              <span id="scoreDisplay" class="font-bold text-emerald-400">0</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800">
+              <span class="text-slate-400">Streak:</span>
+              <span id="streakDisplay" class="font-bold text-amber-400">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 rounded-full bg-slate-800/90 overflow-hidden">
+          <div
+            id="progressBarFill"
+            class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300 ease-out rounded-full"
+            style="width: 0%;"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col justify-between">
+    <!-- Status Banner when filter is active -->
+    <div id="filterNotice" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
+      <span>Showing <strong>Only Mistakes / Missed</strong> questions from your current session.</span>
+      <button id="exitFilterInlineBtn" type="button" class="underline font-semibold hover:text-amber-100 cursor-pointer">
+        Show all questions
+      </button>
+    </div>
+
+    <!-- Active Question Card -->
+    <section id="quizCard" class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-xl">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span id="questionBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700/70">
+          #1
+        </span>
+        <span id="answeredStatusPill" class="hidden text-xs font-medium px-2.5 py-1 rounded-lg"></span>
+      </div>
+
+      <!-- Exact Question Text (never truncated) -->
+      <h2 id="questionText" class="text-base sm:text-xl font-semibold text-slate-100 leading-relaxed mb-6 break-words"></h2>
+
+      <!-- Options Container -->
+      <div id="optionsContainer" class="flex flex-col gap-3"></div>
+
+      <!-- Instant Feedback Box -->
+      <div id="feedbackBox" class="hidden mt-5 p-4 rounded-xl border text-sm leading-relaxed break-words"></div>
+
+      <!-- Navigation Footer inside Card -->
+      <div class="mt-6 pt-5 border-t border-slate-800/80 flex items-center justify-between gap-3">
+        <button
+          id="prevBtn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 border border-slate-700 transition cursor-pointer"
+        >
+          ← Previous
+        </button>
+
+        <button
+          id="nextBtn"
+          type="button"
+          class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-950/40 transition cursor-pointer"
+        >
+          Next →
+        </button>
+      </div>
+    </section>
+
+    <!-- Summary / Completion Screen -->
+    <section id="summaryCard" class="hidden bg-slate-900/85 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl text-center">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+
+      <h2 id="summaryTitle" class="text-2xl sm:text-3xl font-bold text-slate-100 mb-2">Quiz Completed</h2>
+      <p id="summarySubtitle" class="text-sm sm:text-base text-slate-400 mb-6">Here is your performance breakdown for this session.</p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-7 text-left">
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="text-xs text-slate-400 mb-1">Final Score</div>
+          <div id="summaryScore" class="text-xl sm:text-2xl font-bold text-emerald-400">0 / 47</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="text-xs text-slate-400 mb-1">Accuracy</div>
+          <div id="summaryAccuracy" class="text-xl sm:text-2xl font-bold text-sky-400">0%</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="text-xs text-slate-400 mb-1">Best Streak</div>
+          <div id="summaryBestStreak" class="text-xl sm:text-2xl font-bold text-amber-400">0</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="text-xs text-slate-400 mb-1">Mistakes / Missed</div>
+          <div id="summaryMistakes" class="text-xl sm:text-2xl font-bold text-rose-400">0</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button
+          id="reviewMistakesBtn"
+          type="button"
+          class="px-5 py-3 rounded-xl text-sm font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/40 transition cursor-pointer"
+        >
+          Review Only Mistakes / Missed
+        </button>
+        <button
+          id="reviewAllBtn"
+          type="button"
+          class="px-5 py-3 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer"
+        >
+          Review All Questions
+        </button>
+        <button
+          id="summaryRestartBtn"
+          type="button"
+          class="px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer"
+        >
+          Start New Attempt
+        </button>
+      </div>
+    </section>
+
+    <!-- Compact Question Navigator Dots / Strip -->
+    <section class="mt-6 bg-slate-900/60 border border-slate-800/80 rounded-2xl p-4">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-medium text-slate-400">Question Map</span>
+        <div class="flex items-center gap-3 text-[11px] text-slate-400">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Correct</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>Wrong</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-700"></span>Unanswered</span>
+        </div>
+      </div>
+      <div id="questionMap" class="grid grid-cols-8 sm:grid-cols-12 md:grid-cols-16 gap-1.5"></div>
+    </section>
+  </main>
+
+  <script>
+    // Exact 47 questions, options, and 0-based correct answers (do not alter question or option text)
+    const QUESTIONS = [
+      {
+        id: 1,
+        q: "Which Al paradigm uses Isolation Forests and Autoencoders for network anomaly detection and beaconing, but often suffers from high false-positive rates during initial baselining?",
+        options: ["Supervised Learning", "Unsupervised Learning", "Foundation Models (LLMS)", "Rule-Based Expert Systems"],
+        answer: 1
+      },
+      {
+        id: 2,
+        q: "Which Al paradigm uses Deep Q-Networks (DQN) and PPO for automated honeypots and dynamic firewalling, while facing exploration risks in live production systems?",
+        options: ["Reinforcement Learning", "Supervised Learning", "Unsupervised Clustering", "Natural Language Translation"],
+        answer: 0
+      },
+      {
+        id: 3,
+        q: "What is the key implementation challenge associated with Foundation Models (Instruction-Tuned LLMs and RAG) in cybersecurity applications like incident summarization and CTI extraction?",
+        options: ["Inability to process text documents", "Susceptibility to prompt injection and hallucination", "Complete lack of pre-trained language knowledge", "Inability to run on cloud servers"],
+        answer: 1
+      },
+      {
+        id: 4,
+        q: "Which factor in the modern threat landscape describes enterprise perimeters generating billions of NetFlow, DNS, and endpoint telemetry logs daily beyond human analysis capacity?",
+        options: ["Exponential Event Volume", "Static Perimeter Isolation", "Manual Signature Curation", "Zero-Latency Encryption"],
+        answer: 0
+      },
+      {
+        id: 5,
+        q: "Why is Feature Scaling critical before training distance-based or gradient-based ML models on cybersecurity data?",
+        options: ["It converts text emails into PNG images", "Variables with large numerical ranges (e.g., byte counts) can dominate smaller-range features (e.g., connection duration), harming optimization and stability", "It automatically removes all missing values and duplicate rows", "It eliminates the need for a test dataset"],
+        answer: 1
+      },
+      {
+        id: 6,
+        q: "Which category of feature selection evaluates subsets of features directly by training and testing a predictive model?",
+        options: ["Filter methods", "Wrapper methods", "Manual deletion", "Min-Max normalization"],
+        answer: 1
+      },
+      {
+        id: 7,
+        q: "What is 'Data Leakage' in a cybersecurity machine learning pipeline, and how is it prevented?",
+        options: ["Encrypting test data with an unknown key; prevented by sharing keys", "When information unavailable at prediction time (or test-set statistics) enters training features; prevented by splitting train/test sets before fitting scalers, imputers, or selectors", "Losing network packets during capture; prevented by increasing buffer size", "Using too many training samples; prevented by deleting 90% of benign logs"],
+        answer: 1
+      },
+      {
+        id: 8,
+        q: "Which domain-specific feature extraction technique is matched with Graph Networks?",
+        options: ["N-gram distributions and semantic vector embeddings", "Spatial gradient filters and convolutional activations", "Lag intervals and spectral Fourier power densities", "Topological centrality and neighborhood random walks"],
+        answer: 3
+      },
+      {
+        id: 9,
+        q: "How is Anomaly Detection (Outlier Detection) defined?",
+        options: ["Identifying data points, events, or observations that deviate significantly from standard, normal, or expected behavior", "Matching exact MD5 file hashes against a known malware blacklist", "Compressing network logs to save disk space", "Encrypting all database records at rest"],
+        answer: 0
+      },
+      {
+        id: 10,
+        q: "Which type of anomaly occurs when a single individual data instance deviates significantly relative to the rest of the dataset (e.g., one credit card transaction far outside a customer's normal spending)?",
+        options: ["Contextual Anomaly", "Collective Anomaly", "Point Anomaly", "Seasonal Baseline"],
+        answer: 2
+      },
+      {
+        id: 11,
+        q: "Which type of anomaly occurs when a data value is anomalous only within a specific condition or timeframe (e.g., an employee logging in at 3:00 AM or a summer temperature reading occurring in winter)?",
+        options: ["Point Anomaly", "Contextual (Conditional) Anomaly", "Collective Anomaly", "Static Signature Anomaly"],
+        answer: 1
+      },
+      {
+        id: 12,
+        q: "Which type of anomaly occurs when a group or sequence of related instances is anomalous together, even though each individual point appears normal on its own?",
+        options: ["Point Anomaly", "Contextual Anomaly", "Collective Anomaly", "Single-Packet Outlier"],
+        answer: 2
+      },
+      {
+        id: 13,
+        q: "How does an Autoencoder detect network intrusions without requiring labeled attack datasets?",
+        options: ["By classifying packets using pre-written Snort regex rules", "By training exclusively on benign traffic so that anomalous traffic produces a high reconstruction error", "By generating synthetic phishing emails", "By blocking all encrypted TLS connections"],
+        answer: 1
+      },
+      {
+        id: 14,
+        q: "How does Federated Learning benefit Al-based IDS across multiple organizations?",
+        options: ["It forces all organizations to upload raw packet captures to a public cloud server", "Each organization trains a local model on its private traffic and shares only model parameter updates to build a stronger global detector without exposing sensitive raw traffic", "It eliminates the need for local compute hardware", "It disables encryption across organizational boundaries"],
+        answer: 1
+      },
+      {
+        id: 15,
+        q: "Why is Classification Accuracy alone often a misleading metric for evaluating an Al-based IDS?",
+        options: ["Because network traffic is heavily imbalanced (e.g., 99% benign, 1% attack), so a naive model predicting 'benign' for everything achieves 99% accuracy while missing all attacks", "Because accuracy cannot be calculated from a confusion matrix", "Because accuracy always equals the False Positive Rate", "Because IDS models only output continuous regression values"],
+        answer: 0
+      },
+      {
+        id: 16,
+        q: "Which IDS evaluation metric measures: 'Of all events flagged as attacks by the IDS, how many were truly malicious?'",
+        options: ["Recall (True Positive Rate)", "Precision", "False Negative Rate", "Detection Latency"],
+        answer: 1
+      },
+      {
+        id: 17,
+        q: "What operational problem is caused by a high False Positive Rate (FPR) in a deployed AI-IDS?",
+        options: ["Alert fatigue, which overwhelms security analysts and causes real threats to be overlooked", "Complete elimination of network bandwidth usage", "Automatic patching of zero-day vulnerabilities", "Reduction of model training time to zero"],
+        answer: 0
+      },
+      {
+        id: 18,
+        q: "Which type of malware covertly maintains persistent, privileged access on a system while actively hiding its presence from the OS and security tools?",
+        options: ["Adware", "Rootkit", "Scareware", "SpamBot"],
+        answer: 1
+      },
+      {
+        id: 19,
+        q: "What is the key difference between Static Malware Analysis and Dynamic Malware Analysis?",
+        options: ["Static analysis executes the binary in a sandbox, while dynamic analysis reads file headers without running it", "Static analysis examines file structure, strings, headers, and hashes without execution, whereas dynamic analysis executes the file in an isolated sandbox to observe runtime behavior", "Static analysis only works on Linux while dynamic analysis only works on mobile phones", "Dynamic analysis never observes network or registry activity"],
+        answer: 1
+      },
+      {
+        id: 20,
+        q: "How do Packing, Polymorphism, and Metamorphism defeat traditional signature-based malware detectors?",
+        options: ["They make the malware file size larger than 100 TB", "They compress, encrypt, or mutate the malware's byte sequence on every infection so exact static hashes/signatures no longer match", "They disable the victim's network card permanently", "They convert binary executables into plain text README files"],
+        answer: 1
+      },
+      {
+        id: 21,
+        q: "What hardware-assisted tracing technology for capturing full execution traces and virtual memory changes during next-generation sandbox analysis?",
+        options: ["Intel PT (Processor Trace)", "RAID-0 Striping", "HDMI CEC", "Bluetooth Low Energy"],
+        answer: 0
+      },
+      {
+        id: 22,
+        q: "Which family of URL features can be extracted instantaneously without external network lookups or fetching the webpage?",
+        options: ["Host-based features (WHOIS age, ASN, DNS records)", "Content-based features (iframes, obfuscated JS, favicon similarity)", "Lexical URL features (URL length, digit/hyphen counts, character entropy, @ symbols, raw IPs)", "Dynamic sandbox execution traces"],
+        answer: 2
+      },
+      {
+        id: 23,
+        q: "Which email authentication protocols are inspected in email headers and metadata to detect spoofing?",
+        options: ["AES, RSA, and SHA-256", "SPF, DKIM, and DMARC", "HTTP, FTP, and SNMP", "OAuth, SAML, and LDAP"],
+        answer: 1
+      },
+      {
+        id: 24,
+        q: "Which NLP/Deep Learning model variant for achieving sub-15ms production inference latency in phishing and spam detection?",
+        options: ["DistilBERT Edge", "GPT-4 Vision", "K-Means Clustering", "Apriori Association Rules"],
+        answer: 0
+      },
+      {
+        id: 25,
+        q: "Which psychological social-engineering lever is illustrated by the phishing phrase 'Message from the CEO' or a mismatched executive sender name?",
+        options: ["Reward", "Authority", "Familiarity", "Curiosity"],
+        answer: 1
+      },
+      {
+        id: 26,
+        q: "In a multi-day Business Email Compromise (BEC) attack sequence, why might individual emails evade pure text classifiers?",
+        options: ["Because every email uses binary attachments only", "Because individual messages may contain clean, non-phishy text, making behavioral account signals (new country login, hidden inbox forwarding rule, changed invoice bank details) the primary indicator", "Because BEC emails never include subject lines", "Because BEC attacks only target personal gaming accounts"],
+        answer: 1
+      },
+      {
+        id: 27,
+        q: "In phishing evaluation metrics, what does a False Positive represent operationally?",
+        options: ["A phishing email delivered to the user's inbox", "A legitimate email mistakenly blocked or quarantined as phishing", "A phishing email successfully caught by the filter", "A legitimate email delivered normally"],
+        answer: 1
+      },
+      {
+        id: 28,
+        q: "What does the term 'Biometrics' literally derive from, and what does it measure?",
+        options: ["Greek 'bios' (life) and 'metron' (measure)-recognizing humans based on unique physical and behavioral traits", "Latin 'bi' (two) and 'metric' (meter)-measuring dual network cables", "Binary + Matrix-encrypting passwords into two-dimensional arrays", "Bio + Telemetry-monitoring server room temperature"],
+        answer: 0
+      },
+      {
+        id: 29,
+        q: "Which of the following is an example of a Behavioral Biometric trait rather than a Physiological trait?",
+        options: ["Iris pattern", "Retina blood-vessel pattern", "Keystroke dynamics (typing speed, rhythm, and inter-key intervals)", "Fingerprint minutiae"],
+        answer: 2
+      },
+      {
+        id: 30,
+        q: "What is the difference between Biometric 'Verification' and Biometric 'Identification'?",
+        options: ["Verification is 1:1 matching against a specific user's claimed ID/smart card template; Identification is 1:N searching across an entire database without a username/ID to find the closest match", "Verification uses passwords while Identification uses firewalls", "Verification is only for banking while Identification is only for smartphones", "There is no functional difference between them"],
+        answer: 0
+      },
+      {
+        id: 31,
+        q: "Which biometric quality factor measures how well a biometric trait resists aging and remains stable over a person's lifetime?",
+        options: ["Universality", "Collectability", "Permanence", "Acceptability"],
+        answer: 2
+      },
+      {
+        id: 32,
+        q: "Which biometric quality factor measures how easily a biometric system can be tricked using a fake artifact or substitute?",
+        options: ["Universality", "Circumvention", "Uniqueness", "Collectability"],
+        answer: 1
+      },
+      {
+        id: 33,
+        q: "Why is the compromise of raw biometric templates far more severe than a leaked password?",
+        options: ["Biometric templates are always stored in plain text on public websites", "Unlike passwords, biological traits (such as fingerprints or irises) cannot be revoked or changed once compromised", "Biometric templates consume terabytes of RAM", "Biometric sensors stop working permanently after one breach"],
+        answer: 1
+      },
+      {
+        id: 34,
+        q: "What are the three primary branches in the Taxonomy of Al in Cryptography?",
+        options: ["Al for Phishing, Al for Firewalls, and Al for Biometrics", "Al for Encryption (Adversarial Nets/GANs), Al for Key Management (Dynamic Keys), and Al for Cryptanalysis (Deep Learning Attacks)", "Symmetric Al, Asymmetric Al, and Hashing Al", "Cloud Al, Edge Al, and Quantum Al"],
+        answer: 1
+      },
+      {
+        id: 35,
+        q: "How has Deep Learning (specifically CNNs) contributed to modern Cryptanalysis?",
+        options: ["By replacing SHA-256 in all web browsers", "By rapidly identifying hidden statistical weaknesses from ciphertext-plaintext pairs and breaking reduced-round ciphers (such as reduced-round SPECK) as well as analyzing side-channel leakage", "By generating infinite prime numbers without math", "By eliminating the need for mathematical security proofs"],
+        answer: 1
+      },
+      {
+        id: 36,
+        q: "Which Al techniques are specifically used in Cryptographic Primitive Design to automate S-box optimization and Boolean function generation?",
+        options: ["Genetic Algorithms (GA), Genetic Programming (GP), and Supervised/Deep Learning", "K-Means Clustering and Naive Bayes", "BERT and DistilBERT", "Simple Moving Averages"],
+        answer: 0
+      },
+      {
+        id: 37,
+        q: "How does Al enhance Cryptographic Protocol Enhancement, including Post-Quantum Cryptography (PQC)?",
+        options: ["By disabling encryption on slow networks", "By using Deep Reinforcement Learning (DQN, PPO) and hybrid Al models to optimize PQC key exchange speed (up to 27% faster), adapt encryption parameters to real-time threats, and mitigate side-channel attacks", "By replacing TLS with unencrypted HTTP", "By sharing private keys across public forums"],
+        answer: 1
+      },
+      {
+        id: 38,
+        q: "Which Al techniques are highlighted for Formal Verification and security auditing of cryptographic protocols?",
+        options: ["Large Language Models (LLMs) and Symbolic Reasoning Tools", "Convolutional Neural Networks (CNNs) for image classification", "Isolation Forests", "K-Nearest Neighbors"],
+        answer: 0
+      },
+      {
+        id: 39,
+        q: "How does an Al-Powered Firewall improve upon a Traditional Firewall?",
+        options: ["Traditional firewalls use static IP/port rules and known signatures, whereas Al-powered firewalls combine rules with behavioral analytics, ML anomaly detection, and continuous learning for adaptive threat response", "Traditional firewalls inspect application payloads while Al firewalls only check MAC addresses", "Al firewalls eliminate all network routing tables", "Traditional firewalls continuously retrain themselves automatically while Al firewalls are static"],
+        answer: 0
+      },
+      {
+        id: 40,
+        q: "In standard packet filtering by a router/firewall, which packet header fields are inspected to enforce basic filtering rules?",
+        options: ["Only the user's biometric fingerprint", "Source/destination IP addresses, upper-layer protocol number, and TCP/UDP source/destination port numbers", "Only the HTML CSS stylesheet inside the payload", "The physical serial number of the Ethernet cable"],
+        answer: 1
+      },
+      {
+        id: 41,
+        q: "Which Al/ML technique use for network security monitoring table is best suited for sequential traffic analysis to identify abnormal communication sequences over time?",
+        options: ["K-Means", "Long Short-Term Memory (LSTM)", "Decision Tree", "One-Hot Encoder"],
+        answer: 1
+      },
+      {
+        id: 42,
+        q: "Vulnerability prioritization example, why does the Al model recommend patching a critical vulnerability on an internet-facing university server before a vulnerability on an isolated internal computer?",
+        options: ["Because internet-facing servers have higher network exposure and business impact, creating a much higher immediate risk of exploitation", "Because internal computers never store any data", "Because isolated computers cannot be patched", "Because internet-facing servers do not run operating systems"],
+        answer: 0
+      },
+      {
+        id: 43,
+        q: "What are the four sequential stages (plus Feedback Loop) in the Al for Threat and Vulnerability Assessment Workflow?",
+        options: ["Threat Input → Al Detection → Risk Score → Action Output (with Feedback Loop)", "Encryption → Decryption → Hashing → Deletion", "Phishing → Spoofing → Ransomware → Exfiltration", "BIOS Boot → Kernel Panic → Reboot → Shutdown"],
+        answer: 0
+      },
+      {
+        id: 44,
+        q: "In the University Practical Case Study example, which Al technique is paired with identifying attack paths between systems and potentially vulnerable network connections?",
+        options: ["Naive Bayes", "Graph Neural Networks (GNNs)", "K-Means Clustering", "Linear Regression"],
+        answer: 1
+      },
+      {
+        id: 45,
+        q: "In the University Practical Case Study, which Al techniques are matched with 'Suspicious user behaviour' and 'Phishing emails' respectively?",
+        options: ["LSTM for suspicious user behavior sequences, and NLP & Transformers for phishing emails", "CNN for phishing emails, and Isolation Forest for password hashing", "Decision Trees for video rendering, and RSA for anomaly scoring", "SHA-256 for user behavior, and AES for email routing"],
+        answer: 0
+      },
+      {
+        id: 46,
+        q: "Which challenge in Al-driven Threat and Vulnerability Assessment occurs when attack patterns and network behaviors evolve over time, degrading a static model's accuracy?",
+        options: ["Model Drift (Concept Drift)", "Hardware Overheating", "Excessive Encryption", "Zero-Latency Caching"],
+        answer: 0
+      },
+      {
+        id: 47,
+        q: "How can organizations address the 'Explainability' challenge when complex deep-learning TVA models produce opaque risk predictions?",
+        options: ["By adopting Explainable AI (XAI) techniques to provide clear, interpretable justifications for flagged threats and risk scores", "By hiding all alerts from security analysts", "By removing all logging from production servers", "By relying exclusively on random number generators"],
+        answer: 0
+      }
+    ];
+
+    const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+    // Application state
+    const state = {
+      order: QUESTIONS.map((_, idx) => idx), // indices into QUESTIONS
+      shuffled: false,
+      onlyMistakes: false,
+      currentPos: 0, // position within active list (filtered or full)
+      selections: {}, // questionId -> selectedOptionIndex (0..3)
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      completedView: false
+    };
+
+    // DOM references
+    const els = {
+      shuffleToggleBtn: document.getElementById("shuffleToggleBtn"),
+      shuffleStateLabel: document.getElementById("shuffleStateLabel"),
+      mistakesFilterBtn: document.getElementById("mistakesFilterBtn"),
+      mistakesCountBadge: document.getElementById("mistakesCountBadge"),
+      restartBtn: document.getElementById("restartBtn"),
+      questionCounter: document.getElementById("questionCounter"),
+      scoreDisplay: document.getElementById("scoreDisplay"),
+      streakDisplay: document.getElementById("streakDisplay"),
+      progressBarFill: document.getElementById("progressBarFill"),
+      filterNotice: document.getElementById("filterNotice"),
+      exitFilterInlineBtn: document.getElementById("exitFilterInlineBtn"),
+      quizCard: document.getElementById("quizCard"),
+      questionBadge: document.getElementById("questionBadge"),
+      answeredStatusPill: document.getElementById("answeredStatusPill"),
+      questionText: document.getElementById("questionText"),
+      optionsContainer: document.getElementById("optionsContainer"),
+      feedbackBox: document.getElementById("feedbackBox"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      summaryCard: document.getElementById("summaryCard"),
+      summaryTitle: document.getElementById("summaryTitle"),
+      summarySubtitle: document.getElementById("summarySubtitle"),
+      summaryScore: document.getElementById("summaryScore"),
+      summaryAccuracy: document.getElementById("summaryAccuracy"),
+      summaryBestStreak: document.getElementById("summaryBestStreak"),
+      summaryMistakes: document.getElementById("summaryMistakes"),
+      reviewMistakesBtn: document.getElementById("reviewMistakesBtn"),
+      reviewAllBtn: document.getElementById("reviewAllBtn"),
+      summaryRestartBtn: document.getElementById("summaryRestartBtn"),
+      questionMap: document.getElementById("questionMap")
+    };
+
+    // Fisher-Yates shuffle returning a new array
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Check if a question was answered wrongly or left unanswered
+    function isMistakeOrMissed(question) {
+      const sel = state.selections[question.id];
+      return sel === undefined || sel !== question.answer;
+    }
+
+    // Get list of question indices in QUESTIONS matching current filter
+    function getActiveIndices() {
+      if (!state.onlyMistakes) {
+        return state.order;
+      }
+      return state.order.filter((qIdx) => isMistakeOrMissed(QUESTIONS[qIdx]));
+    }
+
+    // Recalculate score, streak, and bestStreak from selections in current order
+    function recalculateStats() {
+      let score = 0;
+      let streak = 0;
+      let bestStreak = 0;
+
+      for (const qIdx of state.order) {
+        const q = QUESTIONS[qIdx];
+        const sel = state.selections[q.id];
+        if (sel !== undefined) {
+          if (sel === q.answer) {
+            score += 1;
+            streak += 1;
+            if (streak > bestStreak) bestStreak = streak;
+          } else {
+            streak = 0;
+          }
+        }
+      }
+
+      state.score = score;
+      state.streak = streak;
+      state.bestStreak = bestStreak;
+    }
+
+    // Handle choosing an answer option
+    function handleSelectOption(question, optionIdx) {
+      if (state.selections[question.id] !== undefined) {
+        return; // Already answered; prevent changing once locked in
+      }
+      state.selections[question.id] = optionIdx;
+      recalculateStats();
+      render();
+    }
+
+    // Render header telemetry, buttons, and progress bar
+    function renderHeader() {
+      const activeIndices = getActiveIndices();
+      const totalActive = activeIndices.length;
+      const mistakesCount = QUESTIONS.filter(isMistakeOrMissed).length;
+      const answeredTotal = Object.keys(state.selections).length;
+
+      els.shuffleStateLabel.textContent = state.shuffled ? "On" : "Off";
+      els.shuffleStateLabel.className = state.shuffled ? "text-sky-400 font-semibold" : "text-slate-400";
+      els.shuffleToggleBtn.setAttribute("aria-pressed", String(state.shuffled));
+
+      els.mistakesFilterBtn.setAttribute("aria-pressed", String(state.onlyMistakes));
+      els.mistakesFilterBtn.className = state.onlyMistakes
+        ? "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-amber-500/20 text-amber-200 border border-amber-500/50 transition cursor-pointer"
+        : "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition cursor-pointer";
+      els.mistakesCountBadge.textContent = String(mistakesCount);
+
+      if (totalActive === 0) {
+        els.questionCounter.textContent = state.onlyMistakes
+          ? "0 mistakes / missed questions"
+          : "Question 0 of 0";
+      } else {
+        const clampedPos = Math.min(state.currentPos, totalActive - 1);
+        els.questionCounter.textContent = state.onlyMistakes
+          ? `Missed/Wrong ${clampedPos + 1} of ${totalActive}`
+          : `Question ${clampedPos + 1} of ${totalActive}`;
+      }
+
+      els.scoreDisplay.textContent = `${state.score}`;
+      els.streakDisplay.textContent = `${state.streak}`;
+
+      const progressPct = Math.round((answeredTotal / QUESTIONS.length) * 100);
+      els.progressBarFill.style.width = `${progressPct}%`;
+
+      els.filterNotice.classList.toggle("hidden", !state.onlyMistakes);
+    }
+
+    // Render active question card
+    function renderQuestionCard() {
+      const activeIndices = getActiveIndices();
+
+      if (activeIndices.length === 0) {
+        els.quizCard.classList.add("hidden");
+        els.summaryCard.classList.remove("hidden");
+        els.summaryTitle.textContent = "No Mistakes or Missed Questions";
+        els.summarySubtitle.textContent = "Every question has either been answered correctly or you are viewing an empty filtered list.";
+        renderSummaryStats();
+        return;
+      }
+
+      if (state.completedView) {
+        els.quizCard.classList.add("hidden");
+        els.summaryCard.classList.remove("hidden");
+        els.summaryTitle.textContent = "Quiz Session Complete";
+        els.summarySubtitle.textContent = "Review your score below or filter by mistakes/missed questions.";
+        renderSummaryStats();
+        return;
+      }
+
+      els.summaryCard.classList.add("hidden");
+      els.quizCard.classList.remove("hidden");
+
+      if (state.currentPos >= activeIndices.length) {
+        state.currentPos = 0;
+      }
+
+      const qIdx = activeIndices[state.currentPos];
+      const question = QUESTIONS[qIdx];
+      const userChoice = state.selections[question.id];
+      const hasAnswered = userChoice !== undefined;
+      const isCorrect = hasAnswered && userChoice === question.answer;
+
+      els.questionBadge.textContent = `Q${question.id} of ${QUESTIONS.length}`;
+
+      if (hasAnswered) {
+        els.answeredStatusPill.classList.remove("hidden");
+        if (isCorrect) {
+          els.answeredStatusPill.textContent = "Correct";
+          els.answeredStatusPill.className = "text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+        } else {
+          els.answeredStatusPill.textContent = "Incorrect";
+          els.answeredStatusPill.className = "text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30";
+        }
+      } else {
+        els.answeredStatusPill.classList.add("hidden");
+      }
+
+      // Render exact question text without truncation
+      els.questionText.textContent = question.q;
+
+      // Render options
+      els.optionsContainer.innerHTML = "";
+      question.options.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = hasAnswered;
+
+        let classes =
+          "option-btn w-full text-left p-4 rounded-xl border flex items-start gap-3.5 text-sm sm:text-base leading-relaxed break-words ";
+
+        if (!hasAnswered) {
+          classes +=
+            "bg-slate-950/60 hover:bg-slate-800/90 border-slate-800 hover:border-slate-600 text-slate-100 cursor-pointer";
+        } else if (optIdx === question.answer) {
+          classes +=
+            "bg-emerald-950/60 border-emerald-500 text-emerald-100 ring-1 ring-emerald-500/40 cursor-default";
+        } else if (optIdx === userChoice) {
+          classes +=
+            "bg-rose-950/60 border-rose-500 text-rose-100 ring-1 ring-rose-500/40 cursor-default";
+        } else {
+          classes +=
+            "bg-slate-950/35 border-slate-800/60 text-slate-400 opacity-75 cursor-default";
+        }
+
+        btn.className = classes;
+
+        const letterBadge = document.createElement("span");
+        letterBadge.className =
+          "inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-bold shrink-0 mt-0.5 border " +
+          (hasAnswered && optIdx === question.answer
+            ? "bg-emerald-500 text-slate-950 border-emerald-400"
+            : hasAnswered && optIdx === userChoice
+            ? "bg-rose-500 text-white border-rose-400"
+            : "bg-slate-900 text-slate-300 border-slate-700");
+        letterBadge.textContent = OPTION_LETTERS[optIdx];
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "flex-1";
+        textSpan.textContent = optText;
+
+        btn.appendChild(letterBadge);
+        btn.appendChild(textSpan);
+        btn.addEventListener("click", () => handleSelectOption(question, optIdx));
+        els.optionsContainer.appendChild(btn);
+      });
+
+      // Instant answer feedback box
+      if (hasAnswered) {
+        els.feedbackBox.classList.remove("hidden");
+        const correctLetter = OPTION_LETTERS[question.answer];
+        const correctText = question.options[question.answer];
+
+        if (isCorrect) {
+          els.feedbackBox.className =
+            "mt-5 p-4 rounded-xl border text-sm leading-relaxed break-words bg-emerald-950/45 border-emerald-500/40 text-emerald-200";
+          els.feedbackBox.innerHTML = `<div class="font-semibold text-emerald-300 mb-1">Correct!</div><div><span class="font-semibold">${correctLetter})</span> ${escapeHtml(correctText)}</div>`;
+        } else {
+          els.feedbackBox.className =
+            "mt-5 p-4 rounded-xl border text-sm leading-relaxed break-words bg-rose-950/45 border-rose-500/40 text-rose-200";
+          els.feedbackBox.innerHTML = `<div class="font-semibold text-rose-300 mb-1">Not quite — correct answer:</div><div><span class="font-semibold text-emerald-300">${correctLetter})</span> <span class="text-slate-100">${escapeHtml(correctText)}</span></div>`;
+        }
+      } else {
+        els.feedbackBox.classList.add("hidden");
+        els.feedbackBox.innerHTML = "";
+      }
+
+      // Previous / Next buttons
+      els.prevBtn.disabled = state.currentPos === 0;
+      els.nextBtn.textContent =
+        state.currentPos === activeIndices.length - 1 ? "Finish / Summary →" : "Next →";
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderSummaryStats() {
+      const mistakesCount = QUESTIONS.filter(isMistakeOrMissed).length;
+      const accuracy = Math.round((state.score / QUESTIONS.length) * 100);
+      els.summaryScore.textContent = `${state.score} / ${QUESTIONS.length}`;
+      els.summaryAccuracy.textContent = `${accuracy}%`;
+      els.summaryBestStreak.textContent = `${state.bestStreak}`;
+      els.summaryMistakes.textContent = `${mistakesCount}`;
+    }
+
+    function renderQuestionMap() {
+      const activeIndices = getActiveIndices();
+      const activeSet = new Set(activeIndices);
+      const currentQIdx = activeIndices[state.currentPos];
+
+      els.questionMap.innerHTML = "";
+      state.order.forEach((qIdx, orderPos) => {
+        const q = QUESTIONS[qIdx];
+        const sel = state.selections[q.id];
+        const inFilter = activeSet.has(qIdx);
+        const isCurrent = !state.completedView && qIdx === currentQIdx;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.title = `Question ${q.id}`;
+
+        let style = "h-8 rounded-lg text-xs font-semibold border transition cursor-pointer flex items-center justify-center ";
+        if (sel === undefined) {
+          style += "bg-slate-800/80 border-slate-700/80 text-slate-300 hover:bg-slate-700 ";
+        } else if (sel === q.answer) {
+          style += "bg-emerald-500/20 border-emerald-500/60 text-emerald-300 hover:bg-emerald-500/30 ";
+        } else {
+          style += "bg-rose-500/20 border-rose-500/60 text-rose-300 hover:bg-rose-500/30 ";
+        }
+
+        if (isCurrent) {
+          style += "ring-2 ring-sky-400 ";
+        }
+        if (!inFilter) {
+          style += "opacity-30 ";
+        }
+
+        btn.className = style;
+        btn.textContent = String(q.id);
+
+        btn.addEventListener("click", () => {
+          if (!inFilter) {
+            state.onlyMistakes = false;
+          }
+          state.completedView = false;
+          const updatedActive = getActiveIndices();
+          const posInActive = updatedActive.indexOf(qIdx);
+          state.currentPos = posInActive >= 0 ? posInActive : 0;
+          render();
+        });
+
+        els.questionMap.appendChild(btn);
+      });
+    }
+
+    function render() {
+      recalculateStats();
+      renderHeader();
+      renderQuestionCard();
+      renderQuestionMap();
+    }
+
+    // Event listeners
+    els.shuffleToggleBtn.addEventListener("click", () => {
+      state.shuffled = !state.shuffled;
+      state.order = state.shuffled
+        ? shuffleArray(QUESTIONS.map((_, i) => i))
+        : QUESTIONS.map((_, i) => i);
+      state.currentPos = 0;
+      state.completedView = false;
+      render();
+    });
+
+    els.mistakesFilterBtn.addEventListener("click", () => {
+      state.onlyMistakes = !state.onlyMistakes;
+      state.currentPos = 0;
+      state.completedView = false;
+      render();
+    });
+
+    els.exitFilterInlineBtn.addEventListener("click", () => {
+      state.onlyMistakes = false;
+      state.currentPos = 0;
+      state.completedView = false;
+      render();
+    });
+
+    els.prevBtn.addEventListener("click", () => {
+      if (state.currentPos > 0) {
+        state.currentPos -= 1;
+        render();
+      }
+    });
+
+    els.nextBtn.addEventListener("click", () => {
+      const activeIndices = getActiveIndices();
+      if (state.currentPos < activeIndices.length - 1) {
+        state.currentPos += 1;
+        render();
+      } else {
+        state.completedView = true;
+        render();
+      }
+    });
+
+    function restartQuiz() {
+      state.selections = {};
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.currentPos = 0;
+      state.completedView = false;
+      state.onlyMistakes = false;
+      state.order = state.shuffled
+        ? shuffleArray(QUESTIONS.map((_, i) => i))
+        : QUESTIONS.map((_, i) => i);
+      render();
+    }
+
+    els.restartBtn.addEventListener("click", restartQuiz);
+    els.summaryRestartBtn.addEventListener("click", restartQuiz);
+
+    els.reviewMistakesBtn.addEventListener("click", () => {
+      state.onlyMistakes = true;
+      state.completedView = false;
+      state.currentPos = 0;
+      render();
+    });
+
+    els.reviewAllBtn.addEventListener("click", () => {
+      state.onlyMistakes = false;
+      state.completedView = false;
+      state.currentPos = 0;
+      render();
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
